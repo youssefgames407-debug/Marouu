@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Marouuuuua ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    max-width: 600px;
+    padding: 20px;
+    z-index: 10;
+}
+
+h1{
+    font-size:3em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+p{
+    font-size:1.5em;
+}
+
+.buttons{
+    margin-top:25px;
+    position: relative;
+    height: 80px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.2em;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition: transform 0.2s;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff4b7d;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-right: 15px;
+}
+
+#yesBtn:hover{
+    transform: scale(1.05);
+}
+
+#noBtn{
+    background:#ff4b7d;
+    color:white;
+}
+
+#messageContent {
+    display:none;
+    margin-top:30px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.sweet-text {
+    font-size: 2.2em;
+    font-weight: bold;
+    animation: fadeIn 0.8s ease-in;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 5s linear infinite;
+    z-index: 1;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100px) scale(1.2);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+    <h1>🎉 Happy Birthday to the sweetest girl Marouuuuua ❤️</h1>
+    <p>I wish you all the best my future doctor... ✨🎂</p>
+    <p style="font-size: 1.4em; margin-top: -10px; font-weight: bold;">
+        The best girl I've ever met during my medical studies 🩺👩‍⚕️✨
+    </p>
+
+    <h2 id="questionText">Wsh ntsalho? ❤️🌹✨</h2>
+
+    <div class="buttons" id="actionButtons">
+        <button id="yesBtn" onclick="showMessage()">Oui ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Non 😜</button>
+    </div>
+
+    <div id="messageContent">
+        <div class="sweet-text">chu lmskhuuuta tahia bghaaat 😂❤️</div>
+    </div>
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("actionButtons").style.display = "none";
+    document.getElementById("questionText").style.display = "none";
+    document.getElementById("messageContent").style.display = "block";
+    
+    for(let i=0; i<20; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton(){
+    noBtn.style.position = 'fixed';
+    
+    const padding = 100;
+    let randomX = Math.random() * (window.innerWidth - padding * 2) + padding;
+    let randomY = Math.random() * (window.innerHeight - padding * 2) + padding;
+    
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
